@@ -5,10 +5,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from aeon.clustering import TimeSeriesKMeans
 from aeon.distances import dtw_distance
 from data_io import read_csv
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 @dataclass
@@ -177,7 +178,7 @@ def main() -> None:
             bbox={"boxstyle": "round", "facecolor": "wheat", "alpha": 0.3},
         )
         ax6.axis("off")
-        signalplot.save("eia_aeon_ts_clusters.png")
+        plt.savefig("eia_aeon_ts_clusters.png")
 
     logger.info("\nClustering Quality:")
     logger.info(f"  Inertia:         {clusterer.inertia_:.1f}")
